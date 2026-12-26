@@ -1,0 +1,2314 @@
+{
+  "name": "Sellis",
+  "model": "sellis.glb",
+  "units": "model units; front is -z, up is +y",
+  "skinReference": [
+    0.9546,
+    0.7359,
+    0.5706
+  ],
+  "detail": {
+    "image": "detail.png",
+    "inner": "inner.png",
+    "bare": "paws.png",
+    "project": [
+      -0.00345,
+      0.00864,
+      587.0714
+    ],
+    "image_fit": [
+      0.5984,
+      22.1,
+      24.6,
+      960
+    ]
+  },
+  "colours": {
+    "beżowa": [
+      0.962,
+      0.772,
+      0.612
+    ],
+    "różowa": [
+      0.96,
+      0.7,
+      0.75
+    ],
+    "miętowa": [
+      0.62,
+      0.86,
+      0.75
+    ],
+    "lawendowa": [
+      0.78,
+      0.7,
+      0.92
+    ],
+    "błękitna": [
+      0.55,
+      0.72,
+      0.96
+    ],
+    "perłowa": [
+      0.93,
+      0.93,
+      0.95
+    ],
+    "srebrna": [
+      0.77,
+      0.8,
+      0.85
+    ],
+    "grafitowa": [
+      0.62,
+      0.64,
+      0.69
+    ],
+    "złota": [
+      0.9,
+      0.79,
+      0.54
+    ]
+  },
+  "bones": {
+    "root": {
+      "parent": null,
+      "pivot": [
+        -0.0034,
+        -0.4513,
+        -0.0454
+      ]
+    },
+    "head": {
+      "parent": "root",
+      "pivot": [
+        -0.0034,
+        -0.1046,
+        -0.0454
+      ]
+    },
+    "curl1": {
+      "parent": "head",
+      "pivot": [
+        -0.1417,
+        0.2688,
+        -0.0454
+      ]
+    },
+    "curl2": {
+      "parent": "curl1",
+      "pivot": [
+        -0.1355,
+        0.33,
+        -0.0454
+      ]
+    },
+    "armR": {
+      "parent": "root",
+      "pivot": [
+        0.1111,
+        -0.1797,
+        -0.1708
+      ]
+    },
+    "armL": {
+      "parent": "root",
+      "pivot": [
+        -0.1906,
+        -0.1797,
+        -0.1398
+      ]
+    },
+    "legR": {
+      "parent": "root",
+      "pivot": [
+        0.1081,
+        -0.2714,
+        -0.2147
+      ]
+    },
+    "legL": {
+      "parent": "root",
+      "pivot": [
+        -0.1671,
+        -0.2714,
+        -0.201
+      ]
+    }
+  },
+  "morphs": [
+    "blink",
+    "lookLeft",
+    "lookRight",
+    "lookUp",
+    "lookDown",
+    "browUp",
+    "browSad",
+    "smile",
+    "aa",
+    "oh",
+    "ee",
+    "raiseR",
+    "raiseL",
+    "chinR",
+    "chinL",
+    "presentR",
+    "presentL",
+    "placeR",
+    "placeL",
+    "flapR",
+    "flapL"
+  ],
+  "cool": [
+    "błękitna",
+    "perłowa",
+    "srebrna",
+    "grafitowa"
+  ],
+  "metal": [
+    "srebrna",
+    "złota"
+  ],
+  "arms": {
+    "length": 0.262,
+    "R": {
+      "shoulder": [
+        0.1417,
+        -0.1868,
+        -0.1349
+      ],
+      "rest": [
+        [
+          -0.3436,
+          0.1636,
+          -0.9248
+        ],
+        [
+          -0.3961,
+          0.1152,
+          -0.9109
+        ],
+        [
+          -0.4659,
+          0.0448,
+          -0.8837
+        ],
+        [
+          -0.5625,
+          -0.0674,
+          -0.8241
+        ],
+        [
+          -0.6919,
+          -0.2646,
+          -0.6717
+        ],
+        [
+          -0.7693,
+          -0.5805,
+          -0.2666
+        ],
+        [
+          -0.5333,
+          -0.7779,
+          0.3325
+        ],
+        [
+          -0.1269,
+          -0.7197,
+          0.6826
+        ]
+      ],
+      "wag": [
+        [
+          0.7617,
+          -0.0,
+          -0.6479
+        ],
+        [
+          0.7589,
+          0.0454,
+          -0.6496
+        ],
+        [
+          0.7501,
+          0.1138,
+          -0.6515
+        ],
+        [
+          0.7275,
+          0.2187,
+          -0.6503
+        ],
+        [
+          0.6724,
+          0.3792,
+          -0.6357
+        ],
+        [
+          0.5486,
+          0.6011,
+          -0.5811
+        ],
+        [
+          0.3393,
+          0.8203,
+          -0.4604
+        ],
+        [
+          0.1162,
+          0.9433,
+          -0.3109
+        ]
+      ],
+      "raise": [
+        [
+          [
+            0.6282,
+            -0.2666,
+            -0.7309
+          ],
+          [
+            0.6586,
+            -0.2558,
+            -0.7076
+          ],
+          [
+            0.6941,
+            -0.2361,
+            -0.68
+          ],
+          [
+            0.7371,
+            -0.1996,
+            -0.6456
+          ],
+          [
+            0.7916,
+            -0.1259,
+            -0.598
+          ],
+          [
+            0.8568,
+            0.0581,
+            -0.5124
+          ],
+          [
+            0.7542,
+            0.609,
+            -0.2456
+          ],
+          [
+            0.1141,
+            0.9837,
+            0.1392
+          ]
+        ],
+        [
+          [
+            0.7666,
+            0.3067,
+            -0.5641
+          ],
+          [
+            0.7666,
+            0.3067,
+            -0.5641
+          ],
+          [
+            0.7666,
+            0.3067,
+            -0.5641
+          ],
+          [
+            0.7666,
+            0.3067,
+            -0.5641
+          ],
+          [
+            0.7666,
+            0.3067,
+            -0.5641
+          ],
+          [
+            0.7666,
+            0.3067,
+            -0.5641
+          ],
+          [
+            0.7666,
+            0.3067,
+            -0.5641
+          ],
+          [
+            0.7666,
+            0.3067,
+            -0.5641
+          ]
+        ]
+      ],
+      "chin": [
+        [
+          [
+            0.4486,
+            -0.4882,
+            -0.7486
+          ],
+          [
+            0.3716,
+            -0.5057,
+            -0.7786
+          ],
+          [
+            0.2622,
+            -0.523,
+            -0.811
+          ],
+          [
+            0.0864,
+            -0.5341,
+            -0.841
+          ],
+          [
+            -0.2662,
+            -0.5004,
+            -0.8238
+          ],
+          [
+            -0.905,
+            -0.1656,
+            -0.3918
+          ],
+          [
+            -0.9074,
+            0.2956,
+            0.2989
+          ],
+          [
+            -0.7093,
+            0.4484,
+            0.5439
+          ]
+        ],
+        [
+          [
+            0.5762,
+            -0.4781,
+            -0.6629
+          ],
+          [
+            0.4701,
+            -0.5215,
+            -0.7121
+          ],
+          [
+            0.2568,
+            -0.5638,
+            -0.785
+          ],
+          [
+            -0.3145,
+            -0.465,
+            -0.8276
+          ],
+          [
+            -0.9123,
+            0.2089,
+            -0.3522
+          ],
+          [
+            -0.7645,
+            0.6442,
+            0.0236
+          ],
+          [
+            -0.5495,
+            0.8214,
+            0.1528
+          ],
+          [
+            -0.3667,
+            0.9077,
+            0.2038
+          ]
+        ]
+      ],
+      "present": [
+        [
+          [
+            0.5011,
+            -0.3972,
+            -0.7688
+          ],
+          [
+            0.4981,
+            -0.4117,
+            -0.7631
+          ],
+          [
+            0.496,
+            -0.426,
+            -0.7566
+          ],
+          [
+            0.4962,
+            -0.4385,
+            -0.7494
+          ],
+          [
+            0.5025,
+            -0.4445,
+            -0.7415
+          ],
+          [
+            0.533,
+            -0.419,
+            -0.7351
+          ],
+          [
+            0.7554,
+            0.3547,
+            -0.551
+          ],
+          [
+            0.0581,
+            0.9384,
+            0.3406
+          ]
+        ],
+        [
+          [
+            0.5675,
+            -0.3536,
+            -0.7436
+          ],
+          [
+            0.5762,
+            -0.3382,
+            -0.744
+          ],
+          [
+            0.5913,
+            -0.3103,
+            -0.7444
+          ],
+          [
+            0.6168,
+            -0.259,
+            -0.7433
+          ],
+          [
+            0.6597,
+            -0.1588,
+            -0.7345
+          ],
+          [
+            0.7219,
+            0.0494,
+            -0.6902
+          ],
+          [
+            0.7431,
+            0.411,
+            -0.5281
+          ],
+          [
+            0.641,
+            0.7175,
+            -0.2725
+          ]
+        ]
+      ],
+      "place": [
+        [
+          [
+            0.5105,
+            -0.3467,
+            -0.7869
+          ],
+          [
+            0.5142,
+            -0.3666,
+            -0.7754
+          ],
+          [
+            0.5191,
+            -0.3915,
+            -0.7598
+          ],
+          [
+            0.5257,
+            -0.4244,
+            -0.7372
+          ],
+          [
+            0.5358,
+            -0.472,
+            -0.7001
+          ],
+          [
+            0.5535,
+            -0.5549,
+            -0.6211
+          ],
+          [
+            0.5762,
+            -0.7856,
+            -0.2255
+          ],
+          [
+            -0.0644,
+            -0.2288,
+            0.9713
+          ]
+        ],
+        [
+          [
+            0.5324,
+            -0.4817,
+            -0.6961
+          ],
+          [
+            0.5507,
+            -0.4926,
+            -0.6738
+          ],
+          [
+            0.5723,
+            -0.5057,
+            -0.6455
+          ],
+          [
+            0.5984,
+            -0.5221,
+            -0.6077
+          ],
+          [
+            0.6308,
+            -0.5432,
+            -0.554
+          ],
+          [
+            0.6724,
+            -0.5713,
+            -0.4706
+          ],
+          [
+            0.7255,
+            -0.6085,
+            -0.3214
+          ],
+          [
+            0.7685,
+            -0.6398,
+            -0.0015
+          ]
+        ]
+      ],
+      "rootNormal": [
+        0.5277,
+        0.3988,
+        -0.75
+      ]
+    },
+    "L": {
+      "shoulder": [
+        -0.2212,
+        -0.1868,
+        -0.0941
+      ],
+      "rest": [
+        [
+          0.322,
+          0.1154,
+          -0.9397
+        ],
+        [
+          0.3664,
+          0.0723,
+          -0.9276
+        ],
+        [
+          0.4236,
+          0.0125,
+          -0.9058
+        ],
+        [
+          0.5001,
+          -0.0764,
+          -0.8626
+        ],
+        [
+          0.6039,
+          -0.2208,
+          -0.7659
+        ],
+        [
+          0.7183,
+          -0.4661,
+          -0.5166
+        ],
+        [
+          0.6642,
+          -0.747,
+          0.027
+        ],
+        [
+          0.2891,
+          -0.7768,
+          0.5595
+        ]
+      ],
+      "wag": [
+        [
+          -0.7617,
+          -0.0,
+          -0.6479
+        ],
+        [
+          -0.7589,
+          0.0454,
+          -0.6496
+        ],
+        [
+          -0.7501,
+          0.1138,
+          -0.6515
+        ],
+        [
+          -0.7275,
+          0.2187,
+          -0.6503
+        ],
+        [
+          -0.6724,
+          0.3792,
+          -0.6357
+        ],
+        [
+          -0.5486,
+          0.6011,
+          -0.5811
+        ],
+        [
+          -0.3393,
+          0.8203,
+          -0.4604
+        ],
+        [
+          -0.1162,
+          0.9433,
+          -0.3109
+        ]
+      ],
+      "raise": [
+        [
+          [
+            -0.6282,
+            -0.2666,
+            -0.7309
+          ],
+          [
+            -0.6586,
+            -0.2558,
+            -0.7076
+          ],
+          [
+            -0.6941,
+            -0.2361,
+            -0.68
+          ],
+          [
+            -0.7371,
+            -0.1996,
+            -0.6456
+          ],
+          [
+            -0.7916,
+            -0.1259,
+            -0.598
+          ],
+          [
+            -0.8568,
+            0.0581,
+            -0.5124
+          ],
+          [
+            -0.7542,
+            0.609,
+            -0.2456
+          ],
+          [
+            -0.1141,
+            0.9837,
+            0.1392
+          ]
+        ],
+        [
+          [
+            -0.7666,
+            0.3067,
+            -0.5641
+          ],
+          [
+            -0.7666,
+            0.3067,
+            -0.5641
+          ],
+          [
+            -0.7666,
+            0.3067,
+            -0.5641
+          ],
+          [
+            -0.7666,
+            0.3067,
+            -0.5641
+          ],
+          [
+            -0.7666,
+            0.3067,
+            -0.5641
+          ],
+          [
+            -0.7666,
+            0.3067,
+            -0.5641
+          ],
+          [
+            -0.7666,
+            0.3067,
+            -0.5641
+          ],
+          [
+            -0.7666,
+            0.3067,
+            -0.5641
+          ]
+        ]
+      ],
+      "chin": [
+        [
+          [
+            -0.4577,
+            -0.4935,
+            -0.7396
+          ],
+          [
+            -0.3807,
+            -0.5118,
+            -0.7702
+          ],
+          [
+            -0.2701,
+            -0.5287,
+            -0.8047
+          ],
+          [
+            -0.0928,
+            -0.5362,
+            -0.839
+          ],
+          [
+            0.243,
+            -0.4911,
+            -0.8365
+          ],
+          [
+            0.8166,
+            -0.1885,
+            -0.5455
+          ],
+          [
+            0.9565,
+            0.2852,
+            0.0607
+          ],
+          [
+            0.7889,
+            0.4957,
+            0.3632
+          ]
+        ],
+        [
+          [
+            -0.5664,
+            -0.4744,
+            -0.6738
+          ],
+          [
+            -0.4454,
+            -0.5084,
+            -0.737
+          ],
+          [
+            -0.2186,
+            -0.5258,
+            -0.822
+          ],
+          [
+            0.2705,
+            -0.4032,
+            -0.8742
+          ],
+          [
+            0.8234,
+            0.1397,
+            -0.55
+          ],
+          [
+            0.7836,
+            0.6091,
+            -0.1222
+          ],
+          [
+            0.5714,
+            0.8164,
+            0.0838
+          ],
+          [
+            0.3769,
+            0.9084,
+            0.1812
+          ]
+        ]
+      ],
+      "present": [
+        [
+          [
+            -0.5011,
+            -0.3972,
+            -0.7688
+          ],
+          [
+            -0.4981,
+            -0.4117,
+            -0.7631
+          ],
+          [
+            -0.496,
+            -0.426,
+            -0.7566
+          ],
+          [
+            -0.4962,
+            -0.4385,
+            -0.7494
+          ],
+          [
+            -0.5025,
+            -0.4445,
+            -0.7415
+          ],
+          [
+            -0.533,
+            -0.419,
+            -0.7351
+          ],
+          [
+            -0.7554,
+            0.3547,
+            -0.551
+          ],
+          [
+            -0.0581,
+            0.9384,
+            0.3406
+          ]
+        ],
+        [
+          [
+            -0.5675,
+            -0.3536,
+            -0.7436
+          ],
+          [
+            -0.5762,
+            -0.3382,
+            -0.744
+          ],
+          [
+            -0.5913,
+            -0.3103,
+            -0.7444
+          ],
+          [
+            -0.6168,
+            -0.259,
+            -0.7433
+          ],
+          [
+            -0.6597,
+            -0.1588,
+            -0.7345
+          ],
+          [
+            -0.7219,
+            0.0494,
+            -0.6902
+          ],
+          [
+            -0.7431,
+            0.411,
+            -0.5281
+          ],
+          [
+            -0.641,
+            0.7175,
+            -0.2725
+          ]
+        ]
+      ],
+      "place": [
+        [
+          [
+            -0.5105,
+            -0.3467,
+            -0.7869
+          ],
+          [
+            -0.5142,
+            -0.3666,
+            -0.7754
+          ],
+          [
+            -0.5191,
+            -0.3915,
+            -0.7598
+          ],
+          [
+            -0.5257,
+            -0.4244,
+            -0.7372
+          ],
+          [
+            -0.5358,
+            -0.472,
+            -0.7001
+          ],
+          [
+            -0.5535,
+            -0.5549,
+            -0.6211
+          ],
+          [
+            -0.5762,
+            -0.7856,
+            -0.2255
+          ],
+          [
+            0.0644,
+            -0.2288,
+            0.9713
+          ]
+        ],
+        [
+          [
+            -0.5324,
+            -0.4817,
+            -0.6961
+          ],
+          [
+            -0.5507,
+            -0.4926,
+            -0.6738
+          ],
+          [
+            -0.5723,
+            -0.5057,
+            -0.6455
+          ],
+          [
+            -0.5984,
+            -0.5221,
+            -0.6077
+          ],
+          [
+            -0.6308,
+            -0.5432,
+            -0.554
+          ],
+          [
+            -0.6724,
+            -0.5713,
+            -0.4706
+          ],
+          [
+            -0.7255,
+            -0.6085,
+            -0.3214
+          ],
+          [
+            -0.7685,
+            -0.6398,
+            -0.0015
+          ]
+        ]
+      ],
+      "rootNormal": [
+        -0.8221,
+        0.3565,
+        -0.4439
+      ]
+    },
+    "clear": [
+      0,
+      -0.6,
+      0.6
+    ]
+  },
+  "anchors": {
+    "anchor_glasses": [
+      -0.0252,
+      0.0806,
+      -0.236
+    ],
+    "anchor_hat": [
+      -0.0034,
+      0.2688,
+      -0.0074
+    ],
+    "anchor_earR": [
+      0.2812,
+      0.0735,
+      -0.0074
+    ],
+    "anchor_earL": [
+      -0.3207,
+      0.0735,
+      -0.0074
+    ],
+    "anchor_heart": [
+      -0.0224,
+      -0.2276,
+      -0.2343
+    ],
+    "anchor_neck": [
+      -0.023,
+      -0.1136,
+      -0.2156
+    ],
+    "anchor_wristR": [
+      0.0418,
+      -0.2714,
+      -0.2737
+    ],
+    "anchor_wristL": [
+      -0.0907,
+      -0.2714,
+      -0.2488
+    ],
+    "anchor_hand": [
+      0.3093108368117057,
+      -0.09475951600223784,
+      -0.32519038255141997
+    ]
+  },
+  "heart": {
+    "anchor": "anchor_heart",
+    "size": 0.102
+  },
+  "accessories": {
+    "glasses": {
+      "file": "accessories/glasses.glb",
+      "bone": "head",
+      "where": "face",
+      "dye": {
+        "frame": "main"
+      }
+    },
+    "shirt": {
+      "bone": "root",
+      "label": "Kamizelka",
+      "where": "torso",
+      "vest": {
+        "neck": [
+          -0.0034,
+          -0.0171,
+          -0.1256,
+          0.004
+        ],
+        "hem": [
+          -0.3153,
+          -0.3275
+        ],
+        "colour": [
+          84,
+          112,
+          164
+        ],
+        "style": 0,
+        "curve": [
+          -0.1097,
+          -0.0289,
+          -0.0075
+        ]
+      },
+      "collar": "accessories/collar_shirt.glb"
+    },
+    "scarf": {
+      "file": "accessories/scarf.glb",
+      "bone": "root",
+      "dye": {
+        "cloth": "main"
+      },
+      "where": "neck"
+    },
+    "hat": {
+      "file": "accessories/hat.glb",
+      "bone": "head",
+      "dye": {
+        "cloth": "main"
+      },
+      "where": "head"
+    },
+    "headphones": {
+      "file": "accessories/headphones.glb",
+      "bone": "head",
+      "where": "head"
+    },
+    "pearls": {
+      "file": "accessories/pearls.glb",
+      "bone": "root",
+      "where": "neck"
+    },
+    "jacket": {
+      "bone": "root",
+      "label": "Marynarka",
+      "where": "torso",
+      "vest": {
+        "neck": [
+          -0.0034,
+          -0.0171,
+          -0.1246,
+          0
+        ],
+        "hem": [
+          -0.3397,
+          -0.3499
+        ],
+        "colour": [
+          46,
+          58,
+          94
+        ],
+        "coat": true,
+        "sleeve": 0.655,
+        "style": 1,
+        "curve": [
+          -0.1097,
+          -0.0289,
+          -0.0075
+        ]
+      },
+      "collar": "accessories/collar_jacket.glb"
+    },
+    "sweater": {
+      "bone": "root",
+      "label": "Sweter",
+      "where": "torso",
+      "vest": {
+        "neck": [
+          -0.0034,
+          -0.0171,
+          -0.1256,
+          0.004
+        ],
+        "hem": [
+          -0.5011,
+          -0.5011
+        ],
+        "colour": [
+          72,
+          126,
+          116
+        ],
+        "coat": true,
+        "sleeve": 0.66,
+        "style": 2,
+        "curve": [
+          -0.1097,
+          -0.0289,
+          -0.0075
+        ]
+      },
+      "collar": "accessories/collar_sweater.glb"
+    },
+    "coat": {
+      "bone": "root",
+      "label": "Płaszcz",
+      "where": "torso",
+      "vest": {
+        "neck": [
+          -0.0034,
+          -0.0171,
+          -0.1256,
+          0
+        ],
+        "hem": [
+          -0.5011,
+          -0.5011
+        ],
+        "colour": [
+          116,
+          118,
+          84
+        ],
+        "coat": true,
+        "sleeve": 0.7,
+        "style": 3,
+        "leg": -0.236,
+        "curve": [
+          -0.1097,
+          -0.0289,
+          -0.0075
+        ]
+      },
+      "collar": "accessories/collar_coat.glb"
+    },
+    "dress": {
+      "bone": "root",
+      "label": "Sukienka",
+      "where": "torso",
+      "vest": {
+        "neck": [
+          -0.0034,
+          -0.0171,
+          -0.1256,
+          0.006
+        ],
+        "hem": [
+          -0.5011,
+          -0.5011
+        ],
+        "colour": [
+          206,
+          82,
+          112
+        ],
+        "coat": true,
+        "sleeve": 0.3,
+        "style": 4,
+        "leg": -0.252,
+        "curve": [
+          -0.1097,
+          -0.0289,
+          -0.0075
+        ]
+      },
+      "collar": "accessories/collar_dress.glb",
+      "file": "accessories/dress.glb",
+      "dye": {
+        "pink": "main"
+      }
+    },
+    "tshirt": {
+      "bone": "root",
+      "label": "T-shirt w gwiazdki",
+      "where": "torso",
+      "vest": {
+        "neck": [
+          -0.0034,
+          -0.0171,
+          -0.1256,
+          0.004
+        ],
+        "hem": [
+          -0.3153,
+          -0.3275
+        ],
+        "colour": [
+          250,
+          247,
+          242
+        ],
+        "coat": true,
+        "sleeve": 0.3,
+        "style": 5,
+        "curve": [
+          -0.1097,
+          -0.0289,
+          -0.0075
+        ]
+      },
+      "collar": "accessories/collar_tshirt.glb"
+    },
+    "necklace": {
+      "file": "accessories/necklace.glb",
+      "bone": "root",
+      "label": "Naszyjnik",
+      "where": "neck"
+    },
+    "shoes": {
+      "file": "accessories/shoes.glb",
+      "bone": "root",
+      "label": "Botki",
+      "where": "feet",
+      "dye": {
+        "leather": "main"
+      }
+    },
+    "ballet": {
+      "file": "accessories/ballet.glb",
+      "bone": "root",
+      "label": "Balerinki",
+      "where": "feet",
+      "dye": {
+        "leather": "main",
+        "satin": "deep"
+      }
+    },
+    "lipstick": {
+      "file": "accessories/lipstick.glb",
+      "bone": "root",
+      "label": "Szminka",
+      "where": "beside",
+      "stand": {
+        "side": "R",
+        "at": [
+          0.3265,
+          -0.13
+        ],
+        "scale": 1.955,
+        "w": 0.0449,
+        "carried": true
+      }
+    },
+    "bouquet": {
+      "file": "accessories/bouquet.glb",
+      "bone": "root",
+      "label": "Bukiet",
+      "where": "beside",
+      "stand": {
+        "side": "R",
+        "at": [
+          0.4509,
+          -0.13
+        ],
+        "scale": 2.07,
+        "w": 0.1693,
+        "carried": true,
+        "lay": [
+          -76,
+          62
+        ]
+      },
+      "dye": {
+        "bloom0": "main"
+      }
+    },
+    "supplement": {
+      "file": "accessories/supplement.glb",
+      "bone": "root",
+      "label": "Suplement",
+      "where": "beside",
+      "stand": {
+        "side": "R",
+        "at": [
+          0.3706,
+          -0.13
+        ],
+        "scale": 2.415,
+        "w": 0.089,
+        "carried": true
+      },
+      "dye": {
+        "green": "main"
+      }
+    },
+    "cream": {
+      "file": "accessories/cream.glb",
+      "bone": "root",
+      "label": "Krem",
+      "where": "beside",
+      "stand": {
+        "side": "L",
+        "at": [
+          -0.4397,
+          -0.08
+        ],
+        "scale": 1.955,
+        "w": 0.1512,
+        "carried": false
+      },
+      "dye": {
+        "jar": "soft"
+      }
+    },
+    "shampoo": {
+      "file": "accessories/shampoo.glb",
+      "bone": "root",
+      "label": "Szampon",
+      "where": "beside",
+      "stand": {
+        "side": "R",
+        "at": [
+          0.3685,
+          -0.13
+        ],
+        "scale": 2.07,
+        "w": 0.087,
+        "carried": true
+      },
+      "dye": {
+        "bottle": "soft"
+      }
+    },
+    "handbag": {
+      "file": "accessories/handbag.glb",
+      "bone": "root",
+      "label": "Torebka do rączki",
+      "where": "beside",
+      "stand": {
+        "side": "R",
+        "at": [
+          0.4347,
+          -0.13
+        ],
+        "scale": 2.07,
+        "w": 0.1532,
+        "carried": true
+      },
+      "dye": {
+        "leather": "main",
+        "flap": "deep"
+      }
+    },
+    "suitcase": {
+      "file": "accessories/suitcase.glb",
+      "bone": "root",
+      "label": "Walizeczka",
+      "where": "beside",
+      "stand": {
+        "side": "R",
+        "at": [
+          0.4144,
+          -0.13
+        ],
+        "scale": 1.897,
+        "w": 0.1328,
+        "carried": true
+      },
+      "dye": {
+        "shell": "main"
+      }
+    },
+    "lamp": {
+      "file": "accessories/lamp.glb",
+      "bone": "root",
+      "label": "Lampka",
+      "where": "home",
+      "stand": {
+        "side": "L",
+        "at": [
+          -0.4374,
+          -0.08
+        ],
+        "scale": 1.84,
+        "w": 0.1489,
+        "carried": false
+      },
+      "dye": {
+        "shade": "soft"
+      }
+    },
+    "plant": {
+      "file": "accessories/plant.glb",
+      "bone": "root",
+      "label": "Roślina",
+      "where": "home",
+      "stand": {
+        "side": "L",
+        "at": [
+          -0.4813,
+          -0.08
+        ],
+        "scale": 1.897,
+        "w": 0.1929,
+        "carried": false
+      },
+      "dye": {
+        "clay": "soft"
+      }
+    },
+    "armchair": {
+      "file": "accessories/armchair.glb",
+      "bone": "root",
+      "label": "Fotel",
+      "where": "home",
+      "stand": {
+        "side": "L",
+        "at": [
+          -0.5182,
+          -0.08
+        ],
+        "scale": 2.127,
+        "w": 0.2298,
+        "carried": false
+      },
+      "dye": {
+        "velvet": "main",
+        "cushion": "soft"
+      }
+    },
+    "vase": {
+      "file": "accessories/vase.glb",
+      "bone": "root",
+      "label": "Wazon",
+      "where": "home",
+      "stand": {
+        "side": "L",
+        "at": [
+          -0.4257,
+          -0.08
+        ],
+        "scale": 1.495,
+        "w": 0.1372,
+        "carried": false
+      },
+      "dye": {
+        "glaze": "main"
+      }
+    },
+    "candle": {
+      "file": "accessories/candle.glb",
+      "bone": "root",
+      "label": "Świeczka",
+      "where": "home",
+      "stand": {
+        "side": "L",
+        "at": [
+          -0.414,
+          -0.08
+        ],
+        "scale": 1.667,
+        "w": 0.0756,
+        "carried": false
+      },
+      "dye": {
+        "wax": "soft"
+      }
+    },
+    "book": {
+      "file": "accessories/book.glb",
+      "bone": "root",
+      "label": "Książki",
+      "where": "beside",
+      "stand": {
+        "side": "R",
+        "at": [
+          0.4821,
+          -0.13
+        ],
+        "scale": 2.012,
+        "w": 0.2005,
+        "carried": true
+      },
+      "dye": {
+        "cover0": "soft",
+        "cover1": "deep",
+        "cover2": "main"
+      }
+    },
+    "perfume": {
+      "file": "accessories/perfume.glb",
+      "bone": "root",
+      "label": "Perfumy",
+      "where": "beside",
+      "stand": {
+        "side": "R",
+        "at": [
+          0.3921,
+          -0.13
+        ],
+        "scale": 1.782,
+        "w": 0.1105,
+        "carried": true
+      },
+      "dye": {
+        "juice": "main",
+        "glass": "soft"
+      }
+    },
+    "bell": {
+      "file": "accessories/bell.glb",
+      "bone": "root",
+      "label": "Dzwonek",
+      "where": "beside",
+      "stand": {
+        "side": "R",
+        "at": [
+          0.4515,
+          -0.13
+        ],
+        "scale": 1.955,
+        "w": 0.1699,
+        "carried": true
+      }
+    },
+    "wallet": {
+      "file": "accessories/wallet.glb",
+      "bone": "root",
+      "label": "Portfel",
+      "where": "beside",
+      "stand": {
+        "side": "R",
+        "at": [
+          0.4385,
+          -0.13
+        ],
+        "scale": 2.012,
+        "w": 0.157,
+        "carried": true
+      },
+      "dye": {
+        "leather": "main",
+        "flap": "deep"
+      }
+    },
+    "koszula": {
+      "file": "accessories/koszula.glb",
+      "bone": "root",
+      "label": "Koszula złożona",
+      "where": "beside",
+      "stand": {
+        "side": "R",
+        "at": [
+          0.434,
+          -0.13
+        ],
+        "scale": 1.955,
+        "w": 0.1525,
+        "carried": true
+      },
+      "dye": {
+        "shirt": "main",
+        "fold": "soft"
+      }
+    },
+    "rack": {
+      "file": "accessories/rack.glb",
+      "bone": "root",
+      "label": "Manekin",
+      "where": "beside",
+      "stand": {
+        "side": "R",
+        "at": [
+          0.431,
+          -0.13
+        ],
+        "scale": 1.495,
+        "w": 0.1494,
+        "carried": true
+      },
+      "dye": {
+        "gown": "main"
+      }
+    },
+    "bootspair": {
+      "file": "accessories/bootspair.glb",
+      "bone": "root",
+      "label": "Botki obok",
+      "where": "beside",
+      "stand": {
+        "side": "R",
+        "at": [
+          0.4299,
+          -0.13
+        ],
+        "scale": 1.84,
+        "w": 0.1484,
+        "carried": true
+      },
+      "dye": {
+        "leather": "main"
+      }
+    },
+    "sunglasses": {
+      "file": "accessories/sunglasses.glb",
+      "bone": "head",
+      "label": "Ciemne okulary",
+      "where": "face",
+      "dye": {
+        "frame": "main"
+      }
+    },
+    "cap": {
+      "file": "accessories/cap.glb",
+      "bone": "head",
+      "label": "Czapka z daszkiem",
+      "where": "head",
+      "dye": {
+        "capnavy": "main",
+        "capdark": "deep",
+        "capseam": "soft"
+      }
+    },
+    "beanie": {
+      "file": "accessories/beanie.glb",
+      "bone": "head",
+      "label": "Czapka zimowa",
+      "where": "head",
+      "dye": {
+        "wool": "main",
+        "woolband": "soft",
+        "pom": "soft"
+      }
+    },
+    "spark": {
+      "file": "accessories/spark.glb",
+      "bone": "head",
+      "where": "spark",
+      "at": [
+        0.1,
+        0.3432,
+        -0.087
+      ],
+      "wait": [
+        0.135,
+        0.0768,
+        -0.083
+      ]
+    },
+    "watch": {
+      "file": "accessories/watch.glb",
+      "bone": "root",
+      "label": "Zegarek",
+      "where": "wristL",
+      "band": {
+        "side": "L",
+        "at": 0.905
+      }
+    },
+    "bracelet": {
+      "file": "accessories/bracelet.glb",
+      "bone": "root",
+      "label": "Bransoletka",
+      "where": "wristR",
+      "band": {
+        "side": "R",
+        "at": 0.905
+      }
+    },
+    "car": {
+      "file": "accessories/car.glb",
+      "bone": "root",
+      "label": "Samochód",
+      "where": "beside",
+      "stand": {
+        "side": "R",
+        "at": [
+          0.5931,
+          -0.13
+        ],
+        "scale": 2.702,
+        "w": 0.3116,
+        "carried": true
+      },
+      "dye": {
+        "paint": "main",
+        "roof": "soft"
+      }
+    },
+    "wheel": {
+      "file": "accessories/wheel.glb",
+      "bone": "root",
+      "label": "Koło",
+      "where": "beside",
+      "stand": {
+        "side": "L",
+        "at": [
+          -0.4612,
+          -0.08
+        ],
+        "scale": 2.472,
+        "w": 0.1728,
+        "carried": false
+      },
+      "dye": {
+        "cap": "main"
+      }
+    },
+    "phone": {
+      "file": "accessories/phone.glb",
+      "bone": "root",
+      "label": "Telefon",
+      "where": "beside",
+      "stand": {
+        "side": "L",
+        "at": [
+          -0.4382,
+          -0.08
+        ],
+        "scale": 2.3,
+        "w": 0.1157,
+        "carried": false
+      },
+      "dye": {
+        "case": "soft"
+      }
+    },
+    "laptop": {
+      "file": "accessories/laptop.glb",
+      "bone": "root",
+      "label": "Laptop",
+      "where": "beside",
+      "stand": {
+        "side": "R",
+        "at": [
+          0.6133,
+          -0.13
+        ],
+        "scale": 2.587,
+        "w": 0.3317,
+        "carried": true
+      },
+      "dye": {
+        "sky": "soft",
+        "mid": "main",
+        "near": "deep"
+      }
+    },
+    "washer": {
+      "file": "accessories/washer.glb",
+      "bone": "root",
+      "label": "Pralka",
+      "where": "beside",
+      "stand": {
+        "side": "R",
+        "at": [
+          0.5333,
+          -0.13
+        ],
+        "scale": 2.702,
+        "w": 0.2518,
+        "carried": true
+      },
+      "dye": {
+        "panel": "soft",
+        "wash_a": "main",
+        "wash_c": "deep"
+      }
+    },
+    "hairdryer": {
+      "file": "accessories/hairdryer.glb",
+      "bone": "root",
+      "label": "Suszarka",
+      "where": "beside",
+      "stand": {
+        "side": "L",
+        "at": [
+          -0.5367,
+          -0.08
+        ],
+        "scale": 2.415,
+        "w": 0.2032,
+        "carried": false
+      },
+      "dye": {
+        "body": "main",
+        "grip": "deep"
+      }
+    },
+    "bricks": {
+      "file": "accessories/bricks.glb",
+      "bone": "root",
+      "label": "Cegły",
+      "where": "beside",
+      "stand": {
+        "side": "R",
+        "at": [
+          0.5673,
+          -0.13
+        ],
+        "scale": 2.645,
+        "w": 0.2857,
+        "carried": true
+      }
+    },
+    "toolbox": {
+      "file": "accessories/toolbox.glb",
+      "bone": "root",
+      "label": "Skrzynka z narzędziami",
+      "where": "beside",
+      "stand": {
+        "side": "L",
+        "at": [
+          -0.5321,
+          -0.08
+        ],
+        "scale": 2.357,
+        "w": 0.2437,
+        "carried": false
+      },
+      "dye": {
+        "body": "main",
+        "lid": "deep"
+      }
+    },
+    "paint": {
+      "file": "accessories/paint.glb",
+      "bone": "root",
+      "label": "Farba i wałek",
+      "where": "beside",
+      "stand": {
+        "side": "R",
+        "at": [
+          0.5288,
+          -0.13
+        ],
+        "scale": 2.357,
+        "w": 0.2473,
+        "carried": true
+      },
+      "dye": {
+        "band": "main",
+        "paint": "main"
+      }
+    },
+    "ball": {
+      "file": "accessories/ball.glb",
+      "bone": "root",
+      "label": "Piłka",
+      "where": "beside",
+      "stand": {
+        "side": "R",
+        "at": [
+          0.4296,
+          -0.13
+        ],
+        "scale": 2.415,
+        "w": 0.1481,
+        "carried": true
+      }
+    },
+    "dumbbells": {
+      "file": "accessories/dumbbells.glb",
+      "bone": "root",
+      "label": "Hantle",
+      "where": "beside",
+      "stand": {
+        "side": "L",
+        "at": [
+          -0.5169,
+          -0.08
+        ],
+        "scale": 2.415,
+        "w": 0.2285,
+        "carried": false
+      },
+      "dye": {
+        "weight": "main",
+        "end": "deep"
+      }
+    },
+    "teddy": {
+      "file": "accessories/teddy.glb",
+      "bone": "root",
+      "label": "Miś",
+      "where": "beside",
+      "stand": {
+        "side": "R",
+        "at": [
+          0.4628,
+          -0.13
+        ],
+        "scale": 2.53,
+        "w": 0.1812,
+        "carried": true
+      },
+      "dye": {
+        "bow": "main"
+      }
+    },
+    "blocks": {
+      "file": "accessories/blocks.glb",
+      "bone": "root",
+      "label": "Klocki",
+      "where": "beside",
+      "stand": {
+        "side": "L",
+        "at": [
+          -0.4514,
+          -0.08
+        ],
+        "scale": 2.357,
+        "w": 0.163,
+        "carried": false
+      },
+      "dye": {
+        "cube_a": "main",
+        "cube_b": "soft",
+        "cube_c": "deep"
+      }
+    },
+    "petbowl": {
+      "file": "accessories/petbowl.glb",
+      "bone": "root",
+      "label": "Miska i kość",
+      "where": "beside",
+      "stand": {
+        "side": "R",
+        "at": [
+          0.5596,
+          -0.13
+        ],
+        "scale": 2.875,
+        "w": 0.2781,
+        "carried": true
+      },
+      "dye": {
+        "bowl": "main"
+      }
+    },
+    "guitar": {
+      "file": "accessories/guitar.glb",
+      "bone": "root",
+      "label": "Gitara",
+      "where": "beside",
+      "stand": {
+        "side": "R",
+        "at": [
+          0.4288,
+          -0.13
+        ],
+        "scale": 2.185,
+        "w": 0.1473,
+        "carried": true
+      },
+      "dye": {
+        "guard": "main"
+      }
+    },
+    "camera": {
+      "file": "accessories/camera.glb",
+      "bone": "root",
+      "label": "Aparat",
+      "where": "beside",
+      "stand": {
+        "side": "R",
+        "at": [
+          0.4634,
+          -0.13
+        ],
+        "scale": 2.357,
+        "w": 0.1818,
+        "carried": true
+      },
+      "dye": {
+        "wrap": "main"
+      }
+    },
+    "gamepad": {
+      "file": "accessories/gamepad.glb",
+      "bone": "root",
+      "label": "Pad do gier",
+      "where": "beside",
+      "stand": {
+        "side": "R",
+        "at": [
+          0.4859,
+          -0.13
+        ],
+        "scale": 2.242,
+        "w": 0.2043,
+        "carried": true
+      },
+      "dye": {
+        "pad": "main",
+        "button_a": "soft",
+        "button_b": "deep"
+      }
+    },
+    "parcel": {
+      "file": "accessories/parcel.glb",
+      "bone": "root",
+      "label": "Paczka",
+      "where": "beside",
+      "stand": {
+        "side": "R",
+        "at": [
+          0.501,
+          -0.13
+        ],
+        "scale": 2.415,
+        "w": 0.2195,
+        "carried": true
+      },
+      "dye": {
+        "tape": "main"
+      }
+    },
+    "house": {
+      "file": "accessories/house.glb",
+      "bone": "root",
+      "label": "Domek",
+      "where": "beside",
+      "stand": {
+        "side": "R",
+        "at": [
+          0.5336,
+          -0.13
+        ],
+        "scale": 2.587,
+        "w": 0.252,
+        "carried": true
+      },
+      "dye": {
+        "roof": "main",
+        "door": "deep"
+      }
+    },
+    "backpack": {
+      "file": "accessories/backpack.glb",
+      "bone": "root",
+      "label": "Plecak",
+      "where": "beside",
+      "stand": {
+        "side": "R",
+        "at": [
+          0.4633,
+          -0.13
+        ],
+        "scale": 2.415,
+        "w": 0.1817,
+        "carried": true
+      },
+      "dye": {
+        "bag": "main",
+        "flap": "deep",
+        "pocket": "soft"
+      }
+    },
+    "coffee": {
+      "file": "accessories/coffee.glb",
+      "bone": "root",
+      "label": "Kawa",
+      "where": "beside",
+      "stand": {
+        "side": "R",
+        "at": [
+          0.4801,
+          -0.13
+        ],
+        "scale": 2.76,
+        "w": 0.1985,
+        "carried": true
+      },
+      "dye": {
+        "cup": "main",
+        "saucer": "soft"
+      }
+    },
+    "cake": {
+      "file": "accessories/cake.glb",
+      "bone": "root",
+      "label": "Tort",
+      "where": "beside",
+      "stand": {
+        "side": "L",
+        "at": [
+          -0.4863,
+          -0.08
+        ],
+        "scale": 2.357,
+        "w": 0.1979,
+        "carried": false
+      },
+      "dye": {
+        "icing": "soft"
+      }
+    },
+    "cloche": {
+      "file": "accessories/cloche.glb",
+      "bone": "root",
+      "label": "Danie pod kloszem",
+      "where": "beside",
+      "stand": {
+        "side": "R",
+        "at": [
+          0.4983,
+          -0.13
+        ],
+        "scale": 2.357,
+        "w": 0.2167,
+        "carried": true
+      },
+      "dye": {
+        "knob": "main"
+      }
+    },
+    "basket": {
+      "file": "accessories/basket.glb",
+      "bone": "root",
+      "label": "Koszyk z zakupami",
+      "where": "beside",
+      "stand": {
+        "side": "R",
+        "at": [
+          0.4621,
+          -0.13
+        ],
+        "scale": 2.242,
+        "w": 0.1805,
+        "carried": true
+      }
+    },
+    "sofa": {
+      "file": "accessories/sofa.glb",
+      "bone": "root",
+      "label": "Kanapa",
+      "where": "home",
+      "stand": {
+        "side": "B",
+        "at": [
+          -0.0034,
+          0.34
+        ],
+        "scale": 2.357,
+        "w": 0.5304,
+        "carried": false
+      },
+      "dye": {
+        "velvet": "main",
+        "cushion": "main",
+        "soft": "soft",
+        "deep": "deep"
+      }
+    },
+    "chefhat": {
+      "file": "accessories/chefhat.glb",
+      "bone": "head",
+      "label": "Czapka kucharska",
+      "where": "head"
+    },
+    "wianek": {
+      "file": "accessories/wianek.glb",
+      "bone": "head",
+      "label": "Wianek",
+      "where": "head",
+      "dye": {
+        "ribbon0": "main",
+        "ribbon1": "soft",
+        "ribbon2": "deep"
+      }
+    },
+    "crown": {
+      "file": "accessories/crown.glb",
+      "bone": "head",
+      "where": "head",
+      "label": "Korona"
+    },
+    "bowtie": {
+      "file": "accessories/bowtie.glb",
+      "bone": "root",
+      "where": "neck",
+      "label": "Muszka",
+      "dye": {
+        "m0": "main",
+        "m1": "main",
+        "m2": "main"
+      }
+    }
+  }
+}

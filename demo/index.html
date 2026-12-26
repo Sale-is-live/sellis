@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>SELLIS by saleis.live</title>
+<link rel="icon" href="/sellis/art/model/still-r.png">
+<link rel="stylesheet" href="demo.css">
+</head>
+<body>
+<header>
+  <strong data-t="app"></strong>
+  <nav aria-label="Language"><a href="?lang=en" hreflang="en">EN</a> <a href="?lang=pl" hreflang="pl">PL</a></nav>
+</header>
+<main>
+  <h1 data-t="headline"></h1>
+  <p data-t="lead" class="lead"></p>
+  <p><button type="button" id="tour" class="main" data-t="tour"></button> <button type="button" id="chat" data-t="chat"></button></p>
+
+  <section id="projects" aria-labelledby="p-title">
+    <h2 id="p-title" data-t="projects"></h2>
+    <div class="row">
+      <input id="search" type="search" data-t-label="search" data-t-placeholder="search">
+      <button type="button" id="new" data-t="add"></button>
+    </div>
+    <ul id="list"></ul>
+  </section>
+
+  <section aria-labelledby="r-title">
+    <h2 id="r-title" data-t="reactions"></h2>
+    <p data-t="reactionsLead"></p>
+    <div class="row" id="reactions">
+      <button type="button" data-react="success" data-t="success"></button>
+      <button type="button" data-react="waiting" data-t="waiting"></button>
+      <button type="button" data-react="empty" data-t="empty"></button>
+    </div>
+  </section>
+
+  <section aria-labelledby="c-title">
+    <h2 id="c-title" data-t="code"></h2>
+    <pre><code>&lt;script src="/sellis/sellis.js"
+        data-endpoint="/api/sellis"&gt;&lt;/script&gt;</code></pre>
+    <p data-t="codeNote"></p>
+  </section>
+</main>
+<script src="/sellis/sellis.js" data-auto="off"></script>
+<script src="demo.js"></script>
+</body>
+</html>

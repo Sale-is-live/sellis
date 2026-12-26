@@ -1,0 +1,26 @@
+{
+  "name": "sellis",
+  "version": "0.2.0",
+  "private": true,
+  "description": "SELLIS, a little 3D friend for your page and your AI agent.",
+  "type": "module",
+  "license": "SEE LICENSE IN LICENSE",
+  "bin": { "sellis": "bin/sellis.mjs" },
+  "exports": {
+    ".": { "types": "./types/index.d.ts", "default": "./dist/sellis.mjs" },
+    "./react": { "types": "./types/react.d.ts", "default": "./react.js" },
+    "./server": "./server/server.mjs",
+    "./package.json": "./package.json"
+  },
+  "types": "./types/index.d.ts",
+  "scripts": {
+    "demo": "node bin/sellis.mjs demo",
+    "buddy": "node buddy/buddy.mjs",
+    "build": "node build.mjs",
+    "test": "vitest run"
+  },
+  "peerDependencies": { "react": ">=18" },
+  "peerDependenciesMeta": { "react": { "optional": true } },
+  "devDependencies": { "esbuild": "^0.28.1", "vitest": "^4.1.12" },
+  "engines": { "node": ">=18" }
+}

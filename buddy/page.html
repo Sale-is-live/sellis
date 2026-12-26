@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SELLIS buddy</title>
+<style>
+body{margin:0;min-height:100vh;background:#f5f2ec;color:#1f3a8a;font:15px system-ui,sans-serif;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:0 24px 180px}
+button{font:inherit;color:#1f3a8a;background:#fff;border:1px solid #1f3a8a;border-radius:999px;padding:8px 16px;cursor:pointer}
+</style>
+</head>
+<body>
+<p id="status">SELLIS is watching your agent.</p>
+<button id="small" type="button">Open as a small window</button>
+<script src="/sellis/sellis.js" data-auto="off"></script>
+<script>
+  const query = new URLSearchParams(location.search);
+  const pl = query.get("lang") === "pl";
+  const words = pl ? { done: "Gotowe!", ask: "Potrzebuję Cię.", watch: "SELLIS pilnuje Twojego agenta.", small: "Otwórz w małym oknie" } : { done: "Done!", ask: "I need you.", watch: "SELLIS is watching your agent.", small: "Open as a small window" };
+  const status = document.getElementById("status");
+  const small = document.getElementById("small");
+  status.textContent = words.watch;
+  small.textContent = words.small;
+  small.onclick = () => window.open(location.href, "sellis-buddy", "width=320,height=420");
+  Sellis.mount({ lang: pl ? "pl" : "en", colour: query.get("colour") || undefined });
+  new EventSource("/events").onmessage = (event) => {
+    const { kind, text } = JSON.parse(event.data);
+    const said = text || words[kind] || "";
+    if (kind === "say") Sellis.say(said);
+    else Sellis.react(kind === "done" ? "success" : "waiting", said);
+    document.title = said + " · SELLIS";
+    status.textContent = said;
+  };
+</script>
+</body>
+</html>

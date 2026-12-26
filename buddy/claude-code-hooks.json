@@ -1,0 +1,6 @@
+{
+  "hooks": {
+    "Stop": [{ "hooks": [{ "type": "command", "command": "node \"$CLAUDE_PROJECT_DIR\"/sellis-open/buddy/buddy.mjs done" }] }],
+    "Notification": [{ "hooks": [{ "type": "command", "command": "node \"$CLAUDE_PROJECT_DIR\"/sellis-open/buddy/buddy.mjs ask" }] }]
+  }
+}
