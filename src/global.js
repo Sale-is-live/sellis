@@ -34,7 +34,7 @@ const api = {
 function optionsFromTag(tag) {
   const d = tag.dataset;
   const options = {};
-  for (const [name, key] of [["endpoint", "endpoint"], ["lang", "lang"], ["colour", "colour"], ["wear", "wear"], ["tint", "tint"], ["modelBase", "modelBase"], ["position", "position"], ["voice", "voice"], ["motion", "motion"], ["readPage", "readPage"], ["greeting", "greeting"], ["assetBase", "assetBase"], ["report", "report"], ["apiKey", "apiKey"]])
+  for (const [name, key] of [["endpoint", "endpoint"], ["lang", "lang"], ["colour", "colour"], ["wear", "wear"], ["tint", "tint"], ["modelBase", "modelBase"], ["position", "position"], ["voice", "voice"], ["motion", "motion"], ["follow", "follow"], ["drag", "drag"], ["readPage", "readPage"], ["greeting", "greeting"], ["assetBase", "assetBase"], ["report", "report"], ["apiKey", "apiKey"]])
     if (d[name] !== undefined) options[key] = d[name];
   return options;
 }

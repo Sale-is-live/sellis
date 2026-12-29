@@ -148,6 +148,8 @@ With this on, each question travels with the title and the visible text of the p
 | `data-voice="off"` | `voice: "off"` | no microphone, no reading aloud |
 | `data-report="off"` | `report: false` | do not send your site's address to saleis.live |
 | `data-motion="off"` | `motion: "off"` | still pictures only |
+| `data-follow="off"` | `follow: "off"` | his eyes do not follow the pointer |
+| `data-drag="off"` | `drag: "off"` | he cannot be moved (otherwise: drag him, or focus him and use the arrow keys) |
 | `data-greeting` | `greeting` | first words; empty for none |
 | `data-asset-base` | `assetBase` | where the `art` folder is served |
 | | `texts` | change any words the widget shows |

@@ -30,6 +30,8 @@ export function createMotion(avatar) {
   const settings = { alive: true, moveHead: true, talking: false, heart: false, star: true };
   let state = "idle", since = 0, tapAt = -1, warmth = 0, time = 0, nextBlink = 1.6, blinkAt = -1, again = false, nextLook = 2.4;
   let last = { yaw: 0, pitch: 0, turn: 0, squash: 0 }, show = null;
+  let seen = null;                                       // where the visitor's pointer was last: { x, y, at }, x and y from -1 to 1
+  const follow = (x, y) => { seen = x === null ? null : { x, y, at: time }; };
 
   const ease = (x) => { const t = Math.max(0, Math.min(1, x)); return t * t * (3 - 2 * t); };
   function blink(twice = false) { blinkAt = time; again = twice; }
@@ -244,6 +246,8 @@ export function createMotion(avatar) {
     }
     const watching = casting >= 0 && casting < 3.1 && !spell.cloth ? ease(casting / .45) * ease((3.1 - casting) / .6) : 0;
     ty += watching ? -spell.dir * .24 * watching : 0; tp -= .04 * watching;
+    const following = state === "idle" && !!seen && time - seen.at < 4 && casting < 0 && showing < 0;   // only when he has nothing else to do
+    if (following && settings.moveHead) { ty += seen.x * .22; tp -= seen.y * .10; }
     const hy = yaw(ty, dt), hp = pitch(tp, dt), hr = roll(tr, dt);
     s.pose.head = [hp, hy, hr];
 
@@ -288,7 +292,7 @@ export function createMotion(avatar) {
         want.gazeY = Math.random() < .7 ? 0 : (Math.random() - .5) * 1.2;
         nextLook = time + 1.4 + Math.random() * 2.6;
       }
-      look = [want.gazeX, want.gazeY];
+      look = following ? [seen.x, seen.y] : [want.gazeX, want.gazeY];
     }
     const x = gx(look[0], dt), y = gy(look[1], dt);
     s.morph.lookRight = Math.max(0, x); s.morph.lookLeft = Math.max(0, -x);
@@ -337,5 +341,5 @@ export function createMotion(avatar) {
     s.tint = s.tint.map((v, i) => v + (tint[i] - v) * Math.min(1, dt * 7));
   }
 
-  return { want, settings, step, blink, boing, hop, wave, tap, reveal, conceal, revealed: () => magics[0]?.name, present, setState, state: () => state, hear, listen, deafen, listening: () => !!mic, setMouth: (v) => { want.mouth = v; } };
+  return { want, settings, step, follow, blink, boing, hop, wave, tap, reveal, conceal, revealed: () => magics[0]?.name, present, setState, state: () => state, hear, listen, deafen, listening: () => !!mic, setMouth: (v) => { want.mouth = v; } };
 }

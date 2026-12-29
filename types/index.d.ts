@@ -27,6 +27,10 @@ export interface Options {
   /** `false` stops the one note that tells saleis.live the address of your site (see "What leaves the browser"). */
   report?: false | "off";
   motion?: "off";
+  /** `false`: his eyes do not follow the pointer. */
+  follow?: false | "off";
+  /** `false`: he cannot be dragged to another place. */
+  drag?: false | "off";
   /** The first words; false = no greeting. */
   greeting?: string | false;
   /** Where the character's files are served from (default "/sellis/art"). */

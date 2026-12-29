@@ -72,7 +72,7 @@ export function mount(options = {}) {
   const motionQuery = win.matchMedia?.("(prefers-reduced-motion: reduce)");
   const isStill = () => options.motion === "off" || !!motionQuery?.matches;
   const assetBase = options.assetBase || "/sellis/art";
-  const props = () => ({ colour: options.colour, wear: options.wear, tint: options.tint, reducedMotion: isStill(), assetBase, modelBase: options.modelBase });
+  const props = () => ({ colour: options.colour, wear: options.wear, tint: options.tint, reducedMotion: isStill(), assetBase, modelBase: options.modelBase, follow: options.follow !== false && options.follow !== "off" });
   const drop = new Drop3D(doc, { onPresentation: (p) => (fallback.hidden = p.kind !== "orb"), ...options.player }, props());
   stage.append(drop.root);
 
@@ -99,6 +99,62 @@ export function mount(options = {}) {
   const home = el(doc, "div", { class: "home" }, fig, hit);
   const launcher = el(doc, "div", { class: `launcher ${side}` }, bubbleSlot, home);
   root.append(launcher, announce);
+
+  /* ---- he can be carried elsewhere (finger, mouse or arrow keys); the place is kept only while the page is open ---- */
+  const canDrag = options.drag !== false && options.drag !== "off";
+  let place = null; // the top left corner of his box
+  let from = null;
+  let carried = false;
+  function applyPlace() {
+    if (!place) return;
+    const size = home.offsetWidth || 96;
+    const width = doc.documentElement.clientWidth || win.innerWidth;
+    const height = win.innerHeight;
+    place.x = Math.max(0, Math.min(place.x, width - size));
+    place.y = Math.max(0, Math.min(place.y, height - size));
+    const toRight = place.x + size / 2 > width / 2;
+    const upper = place.y + size / 2 < height / 2; // near the top his words go under him
+    launcher.classList.toggle("right", toRight);
+    launcher.classList.toggle("left", !toRight);
+    const at = launcher.style;
+    at.setProperty("left", toRight ? "auto" : `${place.x}px`);
+    at.setProperty("right", toRight ? `${width - place.x - size}px` : "auto");
+    at.setProperty("top", upper ? `${place.y}px` : "auto");
+    at.setProperty("bottom", upper ? "auto" : `${height - place.y - size}px`);
+    at.setProperty("flex-direction", upper ? "column-reverse" : "column");
+  }
+  if (canDrag) {
+    hit.classList.add("grab");
+    hit.addEventListener("pointerdown", (e) => {
+      if (e.button) return;
+      const box = home.getBoundingClientRect();
+      from = { id: e.pointerId, x: e.clientX, y: e.clientY, left: box.left, top: box.top };
+      carried = false;
+      hit.setPointerCapture?.(e.pointerId);
+    });
+    hit.addEventListener("pointermove", (e) => {
+      if (!from || e.pointerId !== from.id) return;
+      const dx = e.clientX - from.x;
+      const dy = e.clientY - from.y;
+      if (!carried && Math.hypot(dx, dy) < 6) return; // a tap with a slightly unsteady hand stays a tap
+      if (!carried) hideBubble();
+      carried = true;
+      place = { x: from.left + dx, y: from.top + dy };
+      applyPlace();
+    });
+    const drop_ = () => (from = null);
+    hit.addEventListener("pointerup", drop_);
+    hit.addEventListener("pointercancel", drop_);
+    hit.addEventListener("keydown", (e) => {
+      const step = { ArrowLeft: [-24, 0], ArrowRight: [24, 0], ArrowUp: [0, -24], ArrowDown: [0, 24] }[e.key];
+      if (!step) return;
+      e.preventDefault();
+      const box = home.getBoundingClientRect();
+      place = { x: box.left + step[0], y: box.top + step[1] };
+      applyPlace();
+    });
+    win.addEventListener("resize", applyPlace);
+  }
 
   const labelLauncher = () => hit.setAttribute("aria-label", hasChat ? t.open : steps.length ? t.start : t.hello);
   const hideBubble = () => {
@@ -353,7 +409,8 @@ export function mount(options = {}) {
     talk(s);
   }
 
-  hit.addEventListener("click", () => {
+  hit.addEventListener("click", (e) => {
+    if (carried && e.detail !== 0) return; // he was only being moved (a key press has detail 0 and still opens)
     if (hasChat) return void open();
     if (steps.length) return void api.guide(steps, { returnFocus: hit });
     say(options.greeting || t.greetingPlain);
@@ -390,6 +447,7 @@ export function mount(options = {}) {
       client?.abort();
       for (const id of timers.values()) clearTimeout(id);
       motionQuery?.removeEventListener?.("change", onMotion);
+      win.removeEventListener("resize", applyPlace);
       drop.destroy();
       host.remove();
       themeWatch?.disconnect();

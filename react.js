@@ -7,7 +7,7 @@ export function Sellis({ onReady, steps, ...options }) {
   const instance = useRef(null);
   const latest = useRef({ options, steps, onReady });
   latest.current = { options, steps, onReady };
-  const { endpoint, lang, colour, wear, tint, modelBase, position, voice, motion, greeting, assetBase, readPage } = options;
+  const { endpoint, lang, colour, wear, tint, modelBase, position, voice, motion, follow, drag, greeting, assetBase, readPage } = options;
 
   useEffect(() => {
     const { options: now, steps: list, onReady: ready } = latest.current;
@@ -18,7 +18,7 @@ export function Sellis({ onReady, steps, ...options }) {
       instance.current = null;
       sellis.destroy();
     };
-  }, [endpoint, lang, colour, wear, tint, modelBase, position, voice, motion, greeting, assetBase, readPage]);
+  }, [endpoint, lang, colour, wear, tint, modelBase, position, voice, motion, follow, drag, greeting, assetBase, readPage]);
 
   // steps are usually a fresh array on every render: update them without remounting
   useEffect(() => {

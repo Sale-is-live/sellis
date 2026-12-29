@@ -65,7 +65,7 @@ function whenIdle(run) {
 
 /**
  * host: an element of the box's size with position set (relative/absolute/fixed). Returns { set(patch), destroy() }.
- * options: base (folder of the model files), look, state, turn (a slight turn toward the middle of the screen), voice (an analyser), reducedMotion, still, onReady, onFail.
+ * options: follow (his eyes follow the pointer while he is idle), base (folder of the model files), look, state, turn (a slight turn toward the middle of the screen), voice (an analyser), reducedMotion, still, onReady, onFail.
  */
 export function attachSellis(host, options = {}) {
   const want = { state: "idle", turn: 0, voice: null, look: DEFAULT_LOOK, reducedMotion: undefined, ...options };
@@ -204,6 +204,13 @@ export function attachSellis(host, options = {}) {
     whenIdle(load);
   }
 
+  const within = (v) => Math.max(-1, Math.min(1, v));
+  const onPointer = (e) => {
+    if (!ready || dead || !canvas || !raf) return;
+    const r = canvas.getBoundingClientRect();
+    if (r.width) motion.follow(within((e.clientX - r.left - r.width / 2) / 220), within((r.top + r.height * 0.4 - e.clientY) / 220));
+  };
+
   const onVisibility = () => run();
   const onMotion = () => {
     apply();
@@ -219,6 +226,8 @@ export function attachSellis(host, options = {}) {
     resize?.disconnect();
     document.removeEventListener("visibilitychange", onVisibility);
     media?.removeEventListener?.("change", onMotion);
+    window.removeEventListener("pointermove", onPointer);
+    window.removeEventListener("pointerdown", onPointer);
     motion?.deafen();
     release();
   }
@@ -231,6 +240,10 @@ export function attachSellis(host, options = {}) {
   media = typeof matchMedia === "function" ? matchMedia("(prefers-reduced-motion: reduce)") : null;
   media?.addEventListener?.("change", onMotion);
   document.addEventListener("visibilitychange", onVisibility);
+  if (want.follow) {
+    window.addEventListener("pointermove", onPointer, { passive: true });
+    window.addEventListener("pointerdown", onPointer, { passive: true });
+  }
   if (typeof IntersectionObserver === "undefined") {
     visible = true;
     start();

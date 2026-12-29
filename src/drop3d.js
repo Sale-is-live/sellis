@@ -46,6 +46,7 @@ export class Drop3D {
     this.reducedMotion = !!props.reducedMotion;
     this.handle = null;
     this.destroyed = false;
+    this.follow = !!props.follow;
     const load = importEngine ?? ((url) => import(url));
     // an absolute address: a relative one would be read from the script's folder by import() and from the page by everything else
     const engine = new URL(`${art}engine3d/mount.js`, doc.baseURI).href;
@@ -58,6 +59,7 @@ export class Drop3D {
           look: this.look,
           state: this.state,
           reducedMotion: this.reducedMotion,
+          follow: this.follow,
           onReady: () => setTimeout(() => still.remove(), 300),
           onFail: () => { if (!still.isConnected) this.root.append(still); },
         });

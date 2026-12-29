@@ -1,6 +1,6 @@
 {
   "name": "sellis",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "private": true,
   "description": "SELLIS, a little 3D friend for your page and your AI agent.",
   "type": "module",

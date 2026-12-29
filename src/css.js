@@ -20,6 +20,8 @@ button:focus-visible,a:focus-visible,input:focus-visible,.card:focus-visible{out
 .left{left:12px;align-items:flex-start}
 .home{position:relative}
 .hit{position:absolute;left:0;right:0;top:0;height:var(--size);border:0;background:transparent;border-radius:24px;padding:0;margin:0}
+.hit.grab{cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+.hit.grab:active{cursor:grabbing}
 
 .bubble{display:flex;align-items:flex-start;gap:4px;max-width:min(270px,calc(100vw - 24px));padding:10px 4px 10px 14px;border-radius:16px;background:#fff;box-shadow:0 8px 24px rgba(10,20,50,.2),0 0 0 1px rgba(23,59,143,.12);font-weight:600}
 .bubble .body{flex:1;min-width:0;overflow-wrap:anywhere}
