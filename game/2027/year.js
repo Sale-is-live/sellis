@@ -14,6 +14,7 @@ const TEXT = {
     wishes: ["Wake up at 5:00, smiling", "Inbox zero, forever", "Learn Rust, Japanese and pottery", "Reply within four seconds", "Finish all nine side projects", "Drink water like a spreadsheet says"],
     r_say: "You owe the year nothing. Untick them, or just drop me on the pile.", r_flee: ["It ran. Emails do that.", "Nearly. Try once more."], r_caught: "Caught. Inbox zero. Enjoy it while it lasts.", r_trap: "Accepted. 2027 expects all of it by Tuesday. Undone.", r_sweep: "Swept. Now the year is yours.", r_done: "Empty. What a lovely way to start.", r_hint: "Drag me onto the list.",
     i_h: "Installing 2027", i_steps: ["Downloading January…", "Copying unread mail into next year…", "Migrating bugs from 2026. All of them…", "Compiling motivation… failed, retrying…", "Removing one leap second nobody will miss…"],
+    i_hint: "Psst. Buttons won’t help. Drag me onto the bar.",
     i_stuck: "Waiting for midnight. Estimated time: 4 years.", i_cancel: "Cancel", i_retry: "Retry", i_c: "Time cannot be cancelled. We tried.", i_r: "Retrying… 99%. Still 99%.", i_say: "Stuck at 99. Put me on the bar. I'll push.", i_push: "Hnnng… almost…",
     d_h: "2027 installed", d_notes: ["✓ Fixed: 2026", "✓ New: 365 blank days", "✓ Improved: your chances", "⚠ Known issue: Mondays"], d_btn: "Open the backpack", d_say: "We made it. I brought you something.",
     c_h: "Your card for 2027", c_btn: "Keep it", p_h: "Happy new year", p_save: "Save my postcard", p_send: "Send it to a friend", p_again: "Play again", p_more: "Put him on your site", p_say: "Take it with you. And give one to someone.", p_copied: "Copied. Paste it to someone you like.",
@@ -27,6 +28,7 @@ const TEXT = {
     wishes: ["Pobudka o 5:00, z uśmiechem", "Zero maili w skrzynce, na zawsze", "Rust, japoński i garncarstwo", "Odpisywać w cztery sekundy", "Skończyć wszystkie dziewięć projektów po godzinach", "Pić wodę tak, jak każe arkusz"],
     r_say: "Nowemu rokowi nic nie jesteś winien ani winna. Odznacz je albo rzuć mnie na tę stertę.", r_flee: ["Uciekło. Maile tak mają.", "Prawie. Spróbuj jeszcze raz."], r_caught: "Złapane. Zero maili. Ciesz się, póki trwa.", r_trap: "Przyjęte. 2027 czeka na to wszystko do wtorku. Cofnięte.", r_sweep: "Zmiecione. Teraz ten rok jest Twój.", r_done: "Pusto. Piękny początek.", r_hint: "Przeciągnij mnie na listę.",
     i_h: "Instalowanie 2027", i_steps: ["Pobieranie stycznia…", "Przenoszenie nieprzeczytanych maili na nowy rok…", "Migracja błędów z 2026. Wszystkich…", "Kompilowanie motywacji… błąd, ponawiam…", "Usuwanie sekundy przestępnej, której nikt nie zauważy…"],
+    i_hint: "Psst. Przyciski nie pomogą. Przeciągnij mnie na pasek.",
     i_stuck: "Czekanie na północ. Szacowany czas: 4 lata.", i_cancel: "Anuluj", i_retry: "Spróbuj ponownie", i_c: "Czasu nie da się anulować. Próbowaliśmy.", i_r: "Ponawiam… 99%. Nadal 99%.", i_say: "Utknęło na 99. Posadź mnie na pasku, to popchnę.", i_push: "Yyych… jeszcze trochę…",
     d_h: "2027 zainstalowany", d_notes: ["✓ Naprawiono: 2026", "✓ Nowość: 365 czystych dni", "✓ Ulepszono: Twoje szanse", "⚠ Znany błąd: poniedziałki"], d_btn: "Otwórz plecak", d_say: "Udało się. Coś Ci przyniosłem.",
     c_h: "Twoja kartka na 2027", c_btn: "Zachowuję", p_h: "Szczęśliwego nowego roku", p_save: "Zapisz pocztówkę", p_send: "Wyślij komuś", p_again: "Jeszcze raz", p_more: "Dodaj go do swojej strony", p_say: "Weź ją ze sobą. A jedną komuś podaruj.", p_copied: "Skopiowane. Wklej komuś, kogo lubisz.",
@@ -285,9 +287,16 @@ function install() {
   [14, 37, 58, 81, 99].forEach((value, i) => later(() => { set(value); status.textContent = t().i_steps[i]; }, 500 + i * 950));
   later(() => {
     status.textContent = t().i_stuck;
+    let poked = 0; // the buttons only joke; from the second press on he says what to do and the bar lights up
+    const poke = (words) => {
+      poked += 1;
+      if (poked > 1) meter.classList.add("lit");
+      say(poked > 1 ? t().i_hint : words);
+      react("surprised");
+    };
     actions.replaceChildren(
-      h("button", { type: "button", class: "btn tiny", onclick: () => { say(t().i_c); react("surprised"); } }, t().i_cancel),
-      h("button", { type: "button", class: "btn tiny", onclick: () => { say(t().i_r); react("surprised"); } }, t().i_retry));
+      h("button", { type: "button", class: "btn tiny", onclick: () => poke(t().i_c) }, t().i_cancel),
+      h("button", { type: "button", class: "btn tiny", onclick: () => poke(t().i_r) }, t().i_retry));
     say(t().i_say);
     onCarry = () => meter.classList.toggle("lit", covers(meter));
     onDrop = () => {
