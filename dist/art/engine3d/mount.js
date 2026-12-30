@@ -14,7 +14,7 @@ import { DEFAULT_LOOK, OWN_COLOUR, PALETTES, normalizeLook } from "./look.js";
 export const FRAME = { size: 1.1, left: -0.05, top: -0.062 };
 
 /** The states the apps already have, as the engine's own. */
-const STATES = { idle: "idle", listening: "listening", thinking: "thinking", searching: "thinking", comparing: "thinking", presenting: "success", speaking: "speaking", waiting: "idle", success: "success", notfound: "notfound", greeting: "greeting" };
+const STATES = { idle: "idle", listening: "listening", thinking: "thinking", searching: "thinking", comparing: "thinking", presenting: "success", speaking: "speaking", waiting: "idle", success: "success", notfound: "notfound", greeting: "greeting", dancing: "dancing", sleeping: "sleeping", dizzy: "dizzy", cheering: "cheering" };
 export const motionState = (s) => STATES[s] ?? "idle";
 
 /** A rough "can this device draw him comfortably": not on a data saver, a very small phone, or without a real graphics chip. */
@@ -66,6 +66,7 @@ function whenIdle(run) {
 /**
  * host: an element of the box's size with position set (relative/absolute/fixed). Returns { set(patch), destroy() }.
  * options: follow (his eyes follow the pointer while he is idle), base (folder of the model files), look, state, turn (a slight turn toward the middle of the screen), voice (an analyser), reducedMotion, still, onReady, onFail.
+ * set({ gazeAt: { x, y } }) makes him look at a point of the window while he is idle; set({ gazeAt: null }) gives his eyes back.
  */
 export function attachSellis(host, options = {}) {
   const want = { state: "idle", turn: 0, voice: null, look: DEFAULT_LOOK, reducedMotion: undefined, ...options };
@@ -121,6 +122,7 @@ export function attachSellis(host, options = {}) {
     const dt = last ? (now - last) / 1000 : 1 / 30;
     last = now;
     const t0 = performance.now();
+    if (want.gazeAt) aim(want.gazeAt.x, want.gazeAt.y);
     motion.step(dt);
     avatar.draw();
     // a device that cannot keep up gets today's SELLIS back (the first frames compile the drawing programs and are not counted)
@@ -205,10 +207,13 @@ export function attachSellis(host, options = {}) {
   }
 
   const within = (v) => Math.max(-1, Math.min(1, v));
-  const onPointer = (e) => {
-    if (!ready || dead || !canvas || !raf) return;
+  function aim(x, y) {
     const r = canvas.getBoundingClientRect();
-    if (r.width) motion.follow(within((e.clientX - r.left - r.width / 2) / 220), within((r.top + r.height * 0.4 - e.clientY) / 220));
+    if (r.width) motion.follow(within((x - r.left - r.width / 2) / 220), within((r.top + r.height * 0.4 - y) / 220));
+  }
+  const onPointer = (e) => {
+    if (!ready || dead || !canvas || !raf || want.gazeAt) return;
+    aim(e.clientX, e.clientY);
   };
 
   const onVisibility = () => run();

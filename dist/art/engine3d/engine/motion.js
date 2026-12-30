@@ -10,6 +10,10 @@ function spring(stiffness, damping) {
 // The same states a chat or voice assistant goes through. arms: how far into each gesture; head: [pitch, yaw, roll].
 export const STATES = {
   idle:      { arms: {}, head: [0, 0, 0], brows: [0, 0], smile: .16, gaze: null },
+  dancing:   { arms: {}, head: [0, 0, 0], brows: [.7, 0], smile: .9, mouth: .3, gaze: [0, 0], dance: true, lasts: 5 },
+  sleeping:  { arms: {}, head: [.17, 0, .17], brows: [0, .1], smile: .22, gaze: [0, -.6], asleep: true, lasts: 600 },
+  dizzy:     { arms: { presentR: .7, presentL: .7 }, head: [0, 0, 0], brows: [.5, .5], smile: 0, mouth: .45, round: 1, gaze: [0, 0], dizzy: true, lasts: 3 },
+  cheering:  { arms: { presentR: 1, presentL: 1 }, head: [-.1, 0, 0], brows: [.8, 0], smile: .9, mouth: .6, gaze: [0, 0], clap: true, lasts: 2.4 },
   greeting:  { arms: { raiseR: 1 }, head: [-.02, 0, .12], brows: [.6, 0], smile: .6, mouth: .5, gaze: [0, 0], wave: true, lasts: 3.2 },
   listening: { arms: {}, head: [.05, .10, .15], brows: [.15, .25], smile: .22, gaze: [0, 0] },
   thinking:  { arms: { chinR: 1 }, head: [-.10, -.22, .12], brows: [.45, .15], smile: .12, gaze: [.8, .8] },
@@ -55,6 +59,9 @@ export function createMotion(avatar) {
     if (name === "greeting") boing(1);
     if (name === "success") { boing(.7); hop(.075, .42, .95); hop(.055, .38, 1.45); hop(.040, .34, 1.90); }   // the star first, then he jumps for joy
     if (name === "surprised") hop(.05, .34);
+    if (name === "dancing") for (let i = 0; i < 7; i++) hop(.038, .36, .25 + i * .66);
+    if (name === "cheering") { boing(.7); hop(.06, .36, .1); hop(.045, .34, .6); hop(.035, .32, 1.1); }
+    if (name === "dizzy") boing(1);
     if (name === "notfound" || name === "listening") boing(.35);
     blink();
   }
@@ -208,6 +215,7 @@ export function createMotion(avatar) {
       for (const n of Object.keys(goal)) delete goal[n];
       goal.presentR = 1; goal.presentL = 1;
     } else if (casting >= LANDING && casting < LANDING + .9) for (const n of Object.keys(goal)) delete goal[n];
+    if (mood.dance) { const left = Math.sin(t * 4.6) > 0; goal.raiseR = left ? 0 : 1; goal.raiseL = left ? 1 : 0; }   // one paw, then the other
     const set = {};
     for (const n of ARMS) set[n] = Math.max(0, arm[n](goal[n] || 0, dt));
     for (const side of "RL") {                                                             // one arm is never in two places
@@ -217,6 +225,7 @@ export function createMotion(avatar) {
     const beside = mood.wave ? ease(t / .6) * ease((mood.lasts - t) / .5) : 0;
     s.morph.flapR = beside * Math.sin(t * 10.5) * .85;
     if (mood.gestures) { s.morph.presentR *= 1 + .06 * Math.sin(time * 5.2); }
+    if (mood.clap) { const clap = .6 + .4 * Math.sin(t * 15); s.morph.presentR *= clap; s.morph.presentL *= clap; }
 
     // with something round his neck the paws are held clear of it
     const onNeck = Object.entries(avatar.manifest.accessories || {}).some(([n, i]) => i.where === "neck" && avatar.item(n)?.on) ? 1 : 0;
@@ -248,11 +257,13 @@ export function createMotion(avatar) {
     ty += watching ? -spell.dir * .24 * watching : 0; tp -= .04 * watching;
     const following = state === "idle" && !!seen && time - seen.at < 4 && casting < 0 && showing < 0;   // only when he has nothing else to do
     if (following && settings.moveHead) { ty += seen.x * .22; tp -= seen.y * .10; }
+    if (mood.dance) { tr += .2 * Math.sin(t * 4.6); ty += .18 * Math.sin(t * 2.3); }
+    if (mood.dizzy) { const fade = ease((mood.lasts - t) / 1); ty += .24 * Math.sin(t * 7) * fade; tp += .13 * Math.cos(t * 7) * fade; tr += .17 * Math.sin(t * 3.5) * fade; }
     const hy = yaw(ty, dt), hp = pitch(tp, dt), hr = roll(tr, dt);
     s.pose.head = [hp, hy, hr];
 
     // breathing and bouncing
-    s.breath = settings.alive ? Math.sin(time * (speaking ? 2.6 : 1.9)) : 0;
+    s.breath = settings.alive ? Math.sin(time * (speaking ? 2.6 : mood.asleep ? 1.1 : 1.9)) : 0;
     jumpStep();
     s.squash = bounce(0, dt) + (speaking ? m * .006 : 0);
 
@@ -279,11 +290,13 @@ export function createMotion(avatar) {
     if (again && b > .34) { b -= .34; if (b > .3) again = false; }
     s.morph.blink = b < .09 ? b / .09 : b < .13 ? 1 : b < .30 ? 1 - (b - .13) / .17 : 0;
     if (mood.staring && t < mood.staring) s.morph.blink = 0;          // surprised: eyes wide open
+    if (mood.asleep) s.morph.blink = ease(t / .9);                     // eyes close slowly and stay closed
 
     // eyes
     let look = mood.gaze;
     if (state === "thinking") look = [.85 * weigh, .75];
     if (look === "search") look = [Math.sin(t * 2.6), .5 + .3 * Math.sin(t * 1.7)];
+    if (mood.dizzy && t < mood.lasts - .7) look = [Math.cos(t * 9), Math.sin(t * 9)];   // his eyes go round
     if (proud > .2) look = [0, 0];
     if (watching > .2) look = [-spell.dir * .9, .1];
     if (!look) {

@@ -10,6 +10,8 @@ SELLIS to mały przyjaciel w 3D na Twoją stronę, do aplikacji i dla Twojego ag
 
 **Powiedz agentowi:** „Przeczytaj AGENTS.md w tym folderze, dodaj SELLISA do mojej aplikacji i niech oprowadza ludzi”.
 
+**Gra „Zainstaluj 2027”:** minutowa noworoczna gra z SELLISEM, po polsku i po angielsku. [Zagraj](https://developers.saleis.live/2027) albo zajrzyj do `game/2027`. U siebie: `python3 -m http.server 8000`, potem http://localhost:8000/game/2027/
+
 Kumpel: `node buddy/buddy.mjs`, potem http://127.0.0.1:8788/?lang=pl
 Licencje: kod Apache 2.0 (`LICENSE`), postać SELLISA osobno (`LICENSE-ART.md`). Pełny opis po angielsku: `README.md`.
 

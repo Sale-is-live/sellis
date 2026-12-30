@@ -29,6 +29,16 @@ Created by [saleis.live](https://saleis.live)
 
 > Technology should adapt to people. Not the other way around.
 
+## A game: Install 2027
+
+A one-minute New Year's game with Sellis, in English and Polish. [Play it](https://developers.saleis.live/2027), or read it in [`game/2027`](game/2027).
+
+To run it on your computer, start a web server in this folder and open <http://localhost:8000/game/2027/>:
+
+```bash
+python3 -m http.server 8000
+```
+
 ## What is in this folder
 
 | Folder | What you get |

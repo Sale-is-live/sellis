@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Install 2027</title>
+<meta name="description" content="A new year is ready to install. One small friend helps you get the last percent in.">
+<meta property="og:title" content="Install 2027">
+<meta property="og:description" content="A tiny game about starting a new year without ticking every box.">
+<link rel="stylesheet" href="../game.css">
+<link rel="stylesheet" href="year.css">
+</head>
+<body data-room="year">
+<header class="bar">
+  <strong class="name" data-t="title"></strong>
+  <button type="button" class="passbtn" id="lang"></button>
+</header>
+
+<div id="scenery" aria-hidden="true"></div>
+<main id="stage"></main>
+
+<div id="sellis" tabindex="0" role="button">
+  <div class="bubble" id="bubble" aria-live="polite" hidden></div>
+  <div class="body" id="body"><img id="still" alt="" src="../traveller.png" draggable="false"></div>
+</div>
+
+<footer class="credit">SELLIS by <a href="https://www.saleis.live" target="_blank" rel="noopener">saleis.live</a></footer>
+<script type="module" src="year.js"></script>
+</body>
+</html>
