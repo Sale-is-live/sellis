@@ -31,6 +31,8 @@ Created by [saleis.live](https://saleis.live)
 
 ## A game: Install 2027
 
+[![Install 2027, a one-minute New Year's game with Sellis](game/2027/preview.jpg)](https://developers.saleis.live/2027)
+
 A one-minute New Year's game with Sellis, in English and Polish. [Play it](https://developers.saleis.live/2027), or read it in [`game/2027`](game/2027).
 
 To run it on your computer, start a web server in this folder and open <http://localhost:8000/game/2027/>:
