@@ -35,20 +35,18 @@ const TEXT = {
 };
 
 export const YEAR_CARDS = [
-  ["Start small. January is long enough.", "Zacznij od małego. Styczeń i tak jest długi."],
-  ["You do not need a new you. This one knows where the files are.", "Nie potrzeba nowej wersji Ciebie. Ta wie, gdzie leżą pliki."],
-  ["One promise is enough: lunch away from the screen.", "Wystarczy jedna obietnica: obiad z dala od ekranu."],
-  ["2026 has shipped. Whatever was left, you may close.", "2026 wydany. To, co zostało, wolno zamknąć."],
-  ["Call the friend you keep meaning to call.", "Zadzwoń do tej osoby, do której masz zadzwonić od dawna."],
-  ["A year is 365 small releases. Some will be hotfixes.", "Rok to 365 małych wydań. Część to poprawki na szybko."],
-  ["Be who you hoped to meet in your first week at work.", "Bądź kimś, kogo warto spotkać w pierwszym tygodniu pracy."],
-  ["Not every idea needs a domain name. Some need a walk.", "Nie każdy pomysł potrzebuje domeny. Niektórym wystarczy spacer."],
-  ["Say no a little sooner, and sleep well after.", "Powiedz „nie” trochę wcześniej i śpij spokojnie."],
-  ["Thank one person by name before your first January meeting.", "Przed pierwszym styczniowym spotkaniem podziękuj komuś po imieniu."],
-  ["Rest is not a bug.", "Odpoczynek to nie błąd."],
-  ["You have survived every deploy so far.", "Każde wdrożenie do tej pory udało się przeżyć."],
-  ["Learn something useless on purpose. It won't be.", "Naucz się celowo czegoś bezużytecznego. Okaże się inaczej."],
-  ["Let the notification wait until they finish talking.", "Niech powiadomienie poczeka, aż ktoś skończy do Ciebie mówić."],
+  ["May you remember your password on the first try.", "Oby hasło weszło za pierwszym razem."],
+  ["May your coffee stay hot until you drink it.", "Niech kawa będzie ciepła, aż ją wypijesz."],
+  ["May every meeting that could be an email become one.", "Niech spotkanie, które mogło być mailem, nim będzie."],
+  ["May everyone with a “quick question” take a long holiday.", "Niech wszyscy od „szybkiego pytania” jadą na długi urlop."],
+  ["May Monday be late. Very late.", "Niech poniedziałek się spóźni. Bardzo."],
+  ["May you never say something brilliant while on mute.", "Oby nic genialnego nie padło przy wyłączonym mikrofonie."],
+  ["May your socks stay in pairs.", "Niech skarpetki trzymają się parami."],
+  ["May your keys be where you left them.", "Niech klucze będą tam, gdzie je zostawiasz."],
+  ["May your parcel arrive while you are home.", "Niech kurier trafi, kiedy jesteś w domu."],
+  ["May your finger never find “Reply all”.", "Oby palec nie trafił w „Odpowiedz wszystkim”."],
+  ["May the Wi-Fi be with you.", "Niech Wi-Fi będzie z Tobą."],
+  ["May chocolate have no consequences.", "Niech czekolada nie ma konsekwencji."],
 ];
 
 const $ = (id) => document.getElementById(id);
